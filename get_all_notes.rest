@@ -2,6 +2,6 @@ POST http://localhost:3001/api/persons
 Content-Type: application/json
 
 {
-    "name": "Gary Dendrick",
-    "number": "7897654321"
+    "name": "Gary",
+    "number": "23"
 }

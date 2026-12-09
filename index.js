@@ -54,11 +54,22 @@ app.get('/api/persons/:id', (request,response) => {
 app.post('/api/persons', (request,response) => {
 
     const newPerson = request.body
-    newPerson.id = generateId()
-    console.log(newPerson)
 
-    persons = persons.concat(newPerson)
-    response.json(newPerson)
+    if (!newPerson.name || !newPerson.number) {
+        response.status(400).end()
+    }
+    else {
+            if (persons.some(p => p.name === newPerson.name)) {
+                response.status(400).json({ error: 'name must be unique'})
+            }
+            else {
+                newPerson.id = generateId()
+                console.log(newPerson)
+
+                persons = persons.concat(newPerson)
+                response.json(newPerson)
+            }
+    }
 
 })
 
