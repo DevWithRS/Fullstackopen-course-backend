@@ -1,4 +1,7 @@
-GET http://localhost:3001/api/persons
+POST http://localhost:3001/api/persons
+Content-Type: application/json
 
-###
-DELETE http://localhost:3001/api/persons/2
+{
+    "name": "Gary Dendrick",
+    "number": "7897654321"
+}

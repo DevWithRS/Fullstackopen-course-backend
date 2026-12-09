@@ -1,5 +1,6 @@
 const express = require('express')
 const app = express()
+app.use(express.json())
 
 let persons = [
     { 
@@ -24,6 +25,13 @@ let persons = [
     }
 ]
 
+const generateId = () => {
+    const maxId = persons.length > 0
+    ? Math.max(... persons.map(p => Number(p.id))) 
+    : 0
+    return(String(maxId + 1))
+}
+
 app.get('/', (request,response) => {
     response.send('<h1>Hello World!</h1>')
 }) 
@@ -41,6 +49,17 @@ app.get('/api/persons/:id', (request,response) => {
     else {
         response.status(404).end()
     }
+})
+
+app.post('/api/persons', (request,response) => {
+
+    const newPerson = request.body
+    newPerson.id = generateId()
+    console.log(newPerson)
+
+    persons = persons.concat(newPerson)
+    response.json(newPerson)
+
 })
 
 app.delete('/api/persons/:id', (request,response) => {
